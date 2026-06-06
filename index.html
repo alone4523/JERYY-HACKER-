@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SYSTEM BREACH - ACTIVE</title>
+    <style>
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            background-color: black; overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        canvas { display: block; position: absolute; top: 0; left: 0; z-index: 1; }
+
+        /* Hamburger Menu Icon */
+        .menu-icon {
+            position: fixed; top: 20px; right: 20px;
+            z-index: 100; cursor: pointer; padding: 10px;
+        }
+        .menu-icon div {
+            width: 25px; height: 3px; background-color: #0f0;
+            margin: 5px 0; transition: 0.4s; box-shadow: 0 0 8px #0f0;
+        }
+
+        /* Sidebar Sidebar */
+        .sidebar {
+            height: 100%; width: 0; position: fixed;
+            z-index: 101; top: 0; right: 0;
+            background-color: rgba(0, 10, 0, 0.98);
+            overflow-x: hidden; transition: 0.5s;
+            padding-top: 60px; border-left: 1px solid #0f0;
+            box-shadow: -5px 0 15px rgba(0, 255, 0, 0.3);
+        }
+        .sidebar .menu-header {
+            padding: 10px 25px; color: #fff; font-size: 0.8rem;
+            border-bottom: 1px solid #0f0; margin-bottom: 10px;
+            text-shadow: 0 0 5px #0f0;
+        }
+        .sidebar a {
+            padding: 15px 25px; text-decoration: none;
+            font-size: 1rem; color: #0f0; display: block;
+            transition: 0.3s; border-bottom: 1px solid #002200;
+        }
+        .sidebar a:hover { background-color: #003300; color: white; }
+        .sidebar .closebtn { position: absolute; top: 10px; left: 15px; font-size: 30px; }
+
+        /* Main Center Box */
+        .container {
+            position: relative; z-index: 2;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; width: 100%;
+        }
+
+        .transfer-box {
+            background-color: rgba(0, 0, 0, 0.92);
+            width: 88%; max-width: 400px; padding: 25px;
+            border: 1px solid #0f0; border-radius: 2px;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
+        }
+
+        .hacker-name-main {
+            color: #fff; text-align: center; font-size: 0.95rem;
+            margin-bottom: 25px; line-height: 1.3;
+            text-shadow: 0 0 10px #0f0; border-bottom: 1px dashed #0f0;
+            padding-bottom: 15px;
+        }
+
+        .task { margin-bottom: 25px; }
+        .task-info { display: flex; justify-content: space-between; color: white; font-size: 0.85rem; margin-bottom: 8px; }
+        .progress-track { background: #010; height: 14px; border: 1px solid #0f0; overflow: hidden; }
+        .progress-fill { background: #0f0; height: 100%; width: 0%; transition: width 0.5s linear; box-shadow: 0 0 15px #0f0; }
+        .file-details { color: #0f0; font-size: 0.7rem; margin-top: 7px; opacity: 0.8; }
+
+        .status-msg { color: red; text-align: center; font-weight: bold; font-size: 0.8rem; animation: blink 0.8s infinite; margin-top: 15px; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+    </style>
+</head>
+<body>
+
+    <canvas id="matrix"></canvas>
+
+    <div class="menu-icon" onclick="toggleNav()">
+        <div></div><div></div><div></div>
+    </div>
+
+    <div id="mySidebar" class="sidebar">
+        <a href="javascript:void(0)" class="closebtn" onclick="toggleNav()">&times;</a>
+        <div class="menu-header">ROOT ACCESS GRANTED</div>
+        <a href="#" style="color: white; background: #004400;">Jerry Hacker</a>
+        <a href="#" onclick="msg('Error: Remote Firewall Unbreakable')">Bypass Security</a>
+        <a href="#" onclick="msg('Injecting Trojan to Camon 30s...')">Inject Payload</a>
+        <a href="#" onclick="msg('Fetching Live Location...')">Track Device</a>
+        <a href="#" style="color: #ff4c4c; margin-top: 20px;" onclick="dismissPrank()">DISMISS ATTACK</a>
+    </div>
+
+    <div class="container">
+        <div class="transfer-box">
+            <div class="hacker-name-main">
+                𝐉𝐞𝐫𝐫𝐲 𝐇𝐚𝐜𝐤𝐞𝐫<br>
+                𝐓 𒁍 𝐎<br>
+                𝐓 𒁍 𝐂<br>
+                𒁍 √: ̶̶̶̶̶̱̱̱̱͢͠𝑳ɇ̽ɢɇ̽ƞ̽𝛛>
+            </div>
+
+            <div style="color: #0f0; font-size: 0.75rem; margin-bottom: 20px; text-align: center;">TARGET: [TECNO Camon 30s]</div>
+
+            <div class="task">
+                <div class="task-info"><span>WhatsApp Chat Backup</span><span id="wa-p">0%</span></div>
+                <div class="progress-track"><div class="progress-fill" id="wa-b" style="background:#25d366; box-shadow: 0 0 10px #25d366;"></div></div>
+                <div class="file-details" id="wa-f">Connecting to database...</div>
+            </div>
+
+            <div class="task">
+                <div class="task-info"><span>Internal Gallery Sync</span><span id="ga-p">0%</span></div>
+                <div class="progress-track"><div class="progress-fill" id="ga-b"></div></div>
+                <div class="file-details" id="ga-f">Accessing /sdcard/DCIM...</div>
+            </div>
+
+            <div class="status-msg">UPLOADING DATA TO CLOUD SERVER...</div>
+        </div>
+    </div>
+
+    <script>
+        // --- Sidebar Logic ---
+        function toggleNav() {
+            let sb = document.getElementById("mySidebar");
+            sb.style.width = sb.style.width === "280px" ? "0" : "280px";
+        }
+
+        function msg(text) {
+            alert(text);
+        }
+
+        function dismissPrank() {
+            if(confirm("WARNING: Dismissing will leave a trace on your device. Abort?")) {
+                document.body.innerHTML = "<div style='color:red; text-align:center; margin-top:45vh; font-family:monospace; font-size:1.2rem;'>[FATAL ERROR]<br>SYSTEM CRASHED BY Jerry Hacker</div>";
+                setTimeout(() => { location.reload(); }, 3000);
+            }
+        }
+
+        // --- Matrix Effect ---
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        canvas.height = window.innerHeight; canvas.width = window.innerWidth;
+        const chars = "JERRYHACKER0101";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function draw() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#0F0";
+            ctx.font = fontSize + "px monospace";
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars.charAt(Math.floor(Math.random() * chars.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(draw, 35);
+
+        // --- Progress Bars ---
+        let p1 = 0, p2 = 0;
+        const waF = ["private_chat.db", "IMG_8821.jpg", "Voice_Note_04.opus", "Video_Call_Rec.mp4"];
+        const gaF = ["DCIM/Camera/1001.jpg", "Vault/Hidden/video.mp4", "Screenshots/Pass.png"];
+
+        function start() {
+            setInterval(() => {
+                if(p1 < 100) {
+                    p1 += Math.random() * 1.8;
+                    document.getElementById('wa-b').style.width = p1 + "%";
+                    document.getElementById('wa-p').innerText = Math.floor(p1) + "%";
+                    document.getElementById('wa-f').innerText = "Transferring: " + waF[Math.floor(Math.random()*waF.length)];
+                }
+                if(p2 < 100) {
+                    p2 += Math.random() * 1.2;
+                    document.getElementById('ga-b').style.width = p2 + "%";
+                    document.getElementById('ga-p').innerText = Math.floor(p2) + "%";
+                    document.getElementById('ga-f').innerText = "Syncing: " + gaF[Math.floor(Math.random()*gaF.length)];
+                }
+            }, 600);
+        }
+        setTimeout(start, 1500);
+    </script>
+</body>
+</html>
